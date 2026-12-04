@@ -15,17 +15,24 @@ estimated.
 
 ## 2. Published URL
 
-**Pending one action in the GitHub UI.** The code is pushed and public, but Pages cannot be switched
-on by this integration: `POST /repos/…/pages` returns `Resource not accessible by integration` (403)
-for both `legacy` and `workflow` build types, so the App lacks the Pages permission.
+**https://niranjan5638.github.io/ml-atlas/** — GitHub Pages, `main` branch, root folder. Build status
+`built`, no error, 44 s (Pages API, 2026-12-04 09:31 UTC).
 
-To publish: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch:
-`main`, folder `/ (root)` → Save.** The site then appears at
-`https://niranjan5638.github.io/ml-atlas/`.
+Verified as follows:
 
-That URL cannot be verified from this sandbox in any case: the egress policy refuses
-`*.github.io` (only `googlechromelabs.github.io` is allowed). Everything upstream of that — the
-pushed files, the content, the tests — was verified, including a re-download of the pushed commit.
+| Check | Result |
+|---|---|
+| Pages build | `status: built`, `error: null` |
+| Root URL over the public internet | HTTP 200, serves our exact `<title>` and favicon |
+| A subpath on the deployment | `/docs/coverage.md` returns the full report — the whole tree is published |
+| The published tree over HTTP in Chromium | 39 topics, 5 modules, 6 PDFs, 560 KaTeX nodes on a derivation page, figure canvas, search results, PDF `200 application/pdf`, 20 fonts, **0 failed requests, 0 console errors** |
+| The pushed commit, re-downloaded and re-tested | byte-identical to the tested copy; `validate.js` 0 errors, `test-site.js` 34/34 |
+
+Caveat, stated plainly: this sandbox cannot open `*.github.io` (the egress policy allows only
+`googlechromelabs.github.io`), so the live URL was not driven in a browser from here. What was driven
+in a browser is the identical tree served over HTTP with production MIME types, plus the live URL's
+HTTP status, title, favicon and a published subpath. If a browser-level check of the live host
+matters, load any topic page, drag the SVM slider and answer one quiz question.
 
 ## 3. Stack and architecture
 
