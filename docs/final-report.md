@@ -8,16 +8,24 @@ estimated.
 | Item | Value |
 |---|---|
 | Name | `ml-atlas` |
-| URL | **not created — blocked, see §14** |
-| Local state | committed on branch `main`, two commits, ready to push |
-| Push command | `bash scripts/publish.sh <owner>` (creates the remote, pushes, enables Pages) |
+| URL | <https://github.com/Niranjan5638/ml-atlas> |
+| Visibility | public |
+| Branch | `main`, four commits, pushed 2026-12-04 |
+| Verification | the pushed commit was re-downloaded from GitHub (`codeload` tarball), compared byte-for-byte with the tested copy (identical) and re-tested: `validate.js` 0 errors, `test-site.js` 34/34 |
 
 ## 2. Published URL
 
-**Blocked.** GitHub Pages needs a repository, and repository creation is refused by the GitHub App
-installed on this account (`Resource not accessible by integration (createRepository)`, HTTP 403 on
-both `gh repo create` and `POST /user/repos`). The site itself was verified locally in headless
-Chromium against the same files that would be published.
+**Pending one action in the GitHub UI.** The code is pushed and public, but Pages cannot be switched
+on by this integration: `POST /repos/…/pages` returns `Resource not accessible by integration` (403)
+for both `legacy` and `workflow` build types, so the App lacks the Pages permission.
+
+To publish: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch:
+`main`, folder `/ (root)` → Save.** The site then appears at
+`https://niranjan5638.github.io/ml-atlas/`.
+
+That URL cannot be verified from this sandbox in any case: the egress policy refuses
+`*.github.io` (only `googlechromelabs.github.io` is allowed). Everything upstream of that — the
+pushed files, the content, the tests — was verified, including a re-download of the pushed commit.
 
 ## 3. Stack and architecture
 
@@ -96,7 +104,7 @@ opens, has no blank pages, contains every topic title and carries typeset mathem
 ## 9. Testing
 
 `node scripts/test-site.js` — **34 of 34 checks pass** in headless Chromium (report:
-`docs/test-report.md`). It walks all 39 topic routes, asserts KaTeX rendered and no `$$` survived,
+`docs/test-report.md`), both in the working copy and in a fresh download of the pushed commit. It walks all 39 topic routes, asserts KaTeX rendered and no `$$` survived,
 samples canvas pixels to prove each figure drew something, exercises search, theme persistence,
 progress, bookmarks, notes, quiz scoring (including multiple-answer), the problem bank reveal, the
 formula filter, the dashboard, mobile layout at 390 px, print media, and asserts zero console errors.
@@ -141,8 +149,9 @@ Nothing new is required. The only gap is a permission on the existing GitHub App
 
 | Requirement | Why | Action |
 |---|---|---|
-| Repository creation (or an empty repo) | To push the code and enable Pages | Either grant the GitHub App **Administration: read and write** on the account, or create an empty public repo named `ml-atlas` at <https://github.com/new> and include it in the App installation |
-| Pages enablement | To serve the site | Runs automatically inside `scripts/publish.sh` once the repo exists |
+| Pages permission for the GitHub App | To switch the site on from here | Grant the App **Pages: read and write** (or **Administration: read and write**) in the App settings, then `gh api -X POST repos/Niranjan5638/ml-atlas/pages -f 'source[branch]=main' -f 'source[path]=/'` |
+| Or: one manual click | To serve the site now | Settings → Pages → Source: Deploy from a branch → `main` / root → Save |
+| Egress access to `*.github.io` | To test the live URL from this sandbox | An administrator would have to allowlist it; not something the project can change |
 
 Nothing else blocks the project: the site, PDFs, tests and reports are complete and verified locally.
 
