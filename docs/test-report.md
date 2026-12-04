@@ -1,21 +1,21 @@
 # Test report
 
-Run 2026-12-04 08:59:08 UTC in headless Chromium (Google Chrome for
+Run 2026-12-04 09:06:18 UTC in headless Chromium (Google Chrome for
 Testing 158) against `file://` — the same files a reader opens.
 
 **34 of 34 checks passed.**
 
 | Check | Result | Detail |
 |---|---|---|
-| content loads (37 topics) | pass |  |
+| content loads (39 topics) | pass |  |
 | sidebar lists 5 modules | pass | 5 found |
 | sidebar links match topics | pass |  |
 | home renders module cards | pass |  |
-| all 37 topic routes render a title | pass |  |
+| all 39 topic routes render a title | pass |  |
 | all topics render KaTeX math | pass |  |
 | all topics have >=5 sections and >=3 problems | pass |  |
 | no unrendered $$ left in any topic | pass |  |
-| 17 visualisations draw and expose controls | pass |  |
+| 19 visualisations draw and expose controls | pass |  |
 | global search finds all 8 probe terms | pass |  |
 | theme toggles | pass | light -> dark |
 | theme persists across reload | pass |  |
@@ -25,11 +25,11 @@ Testing 158) against `file://` — the same files a reader opens.
 | note saves | pass |  |
 | topic quiz renders | pass | 7 questions |
 | answering reveals explanations | pass | 7/7 |
-| score is tracked | pass | 0 / 7 |
+| score is tracked | pass | 1 / 7 |
 | quiz score persisted | pass |  |
-| formula sheet lists formulas | pass | 188 entries |
+| formula sheet lists formulas | pass | 199 entries |
 | formula filter narrows the list | pass | 6 after filter |
-| problem bank aggregates problems | pass | 121 problems |
+| problem bank aggregates problems | pass | 129 problems |
 | problem solutions can be revealed | pass | visible paragraphs: 9 |
 | downloads page lists PDFs | pass | 6 files |
 | dashboard shows stats and module bars | pass |  |

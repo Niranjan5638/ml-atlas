@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-04T08:59:08.994Z",
+  "generated": "2026-12-04T09:06:18.283Z",
   "chrome": "Google Chrome for Testing",
   "passed": 34,
   "total": 34,
   "results": [
     {
-      "name": "content loads (37 topics)",
+      "name": "content loads (39 topics)",
       "ok": true,
       "detail": ""
     },
@@ -25,7 +25,7 @@
       "detail": ""
     },
     {
-      "name": "all 37 topic routes render a title",
+      "name": "all 39 topic routes render a title",
       "ok": true,
       "detail": ""
     },
@@ -45,7 +45,7 @@
       "detail": ""
     },
     {
-      "name": "17 visualisations draw and expose controls",
+      "name": "19 visualisations draw and expose controls",
       "ok": true,
       "detail": ""
     },
@@ -97,7 +97,7 @@
     {
       "name": "score is tracked",
       "ok": true,
-      "detail": "0 / 7"
+      "detail": "1 / 7"
     },
     {
       "name": "quiz score persisted",
@@ -107,7 +107,7 @@
     {
       "name": "formula sheet lists formulas",
       "ok": true,
-      "detail": "188 entries"
+      "detail": "199 entries"
     },
     {
       "name": "formula filter narrows the list",
@@ -117,7 +117,7 @@
     {
       "name": "problem bank aggregates problems",
       "ok": true,
-      "detail": "121 problems"
+      "detail": "129 problems"
     },
     {
       "name": "problem solutions can be revealed",

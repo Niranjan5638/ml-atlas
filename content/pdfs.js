@@ -8,7 +8,7 @@ window.MPML_PDFS = [
   {
     "title": "Module 2 — Supervised Learning",
     "file": "pdfs/ML-Atlas-Module-2-Supervised-Learning.pdf",
-    "meta": "4.3 MB · A4 · print-ready"
+    "meta": "4.9 MB · A4 · print-ready"
   },
   {
     "title": "Module 3 — Unsupervised Learning",
@@ -28,6 +28,6 @@ window.MPML_PDFS = [
   {
     "title": "Complete course — all five modules",
     "file": "pdfs/ML-Atlas-Complete-Course.pdf",
-    "meta": "8.6 MB · A4 · print-ready"
+    "meta": "9.2 MB · A4 · print-ready"
   }
 ];

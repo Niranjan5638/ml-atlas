@@ -6,13 +6,13 @@ Generated 2026-12-04 by `scripts/validate.js`.
 
 | Metric | Value |
 |---|---|
-| Topics | 37 |
-| Words of body text | 140,618 |
-| Worked numerical problems | 121 |
-| Quiz questions | 276 |
-| Formula entries | 188 |
-| Mathematical expressions parsed with KaTeX | 10,158 |
-| Validation errors | 2 |
+| Topics | 39 |
+| Words of body text | 152,889 |
+| Worked numerical problems | 129 |
+| Quiz questions | 292 |
+| Formula entries | 199 |
+| Mathematical expressions parsed with KaTeX | 11,311 |
+| Validation errors | 0 |
 | Validation warnings | 0 |
 
 ## Per module
@@ -20,7 +20,7 @@ Generated 2026-12-04 by `scripts/validate.js`.
 | Module | Topics | Words |
 |---|---|---|
 | 1 | 6 | 9,007 |
-| 2 | 16 | 70,888 |
+| 2 | 18 | 83,159 |
 | 3 | 8 | 33,812 |
 | 4 | 4 | 15,232 |
 | 5 | 3 | 11,679 |
@@ -52,8 +52,8 @@ problems, a from-scratch and a library implementation, and a quiz.
 | 2 | Support Vector Machines | covered |
 | 2 | Soft-Margin SVM | covered |
 | 2 | Hard-Margin SVM | covered |
-| 2 | Dual Formulation | **MISSING** |
-| 2 | Kernel-Based SVM | **MISSING** |
+| 2 | Dual Formulation | covered |
+| 2 | Kernel-Based SVM | covered |
 | 2 | Confusion Matrix | covered |
 | 2 | Classification Metrics | covered |
 | 3 | Introduction to Unsupervised Learning | covered |
