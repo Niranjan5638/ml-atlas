@@ -7,7 +7,7 @@
     "serve": "python3 -m http.server 8000",
     "validate": "node scripts/validate.js",
     "test": "node scripts/test-site.js",
-    "pdf": "node scripts/pdf.js && node scripts/build-pdfs-manifest.js",
+    "pdf": "python3 scripts/build-pdfs.py && node scripts/build-pdfs-manifest.js",
     "check": "node scripts/validate.js && node scripts/test-site.js"
   },
   "license": "MIT",

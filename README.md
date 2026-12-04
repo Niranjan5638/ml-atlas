@@ -42,8 +42,10 @@ scripts are plain `<script>` tags (no ES modules, no `fetch`).
 | `pdfs/` | Generated chapter PDFs and `manifest.json` |
 | `scripts/validate.js` | Content validator: schema, coverage, KaTeX parse test, quiz sanity |
 | `scripts/test-site.js` | Headless-Chrome functional test suite (33 checks) |
-| `scripts/pdf.js` | PDF builder (Chromium print-to-PDF, A4, page numbers) |
-| `scripts/build-pdfs-manifest.js` | Regenerates `content/pdfs.js` from the PDF manifest |
+| `scripts/pdf-part.js` | Renders one chunk of a module with Chromium |
+| `scripts/build-pdfs.py` | Merges chunks, stamps page numbers, builds the book |
+| `scripts/verify-pdfs.py` | Verifies every PDF opens, is complete and has typeset maths |
+| `scripts/build-pdfs-manifest.js` | Regenerates `content/pdfs.js` by scanning `pdfs/` |
 | `docs/` | Architecture, content specification, coverage and test reports |
 
 ## Features
@@ -73,12 +75,14 @@ The PDFs are produced by rendering `print.html` in headless Chromium, so the mat
 same KaTeX output as on the site.
 
 ```bash
-npm install                     # puppeteer-core only; Chromium must already exist
-node scripts/pdf.js             # modules 1-5
-BUILD_BOOK=1 node scripts/pdf.js   # also the complete course
-node scripts/build-pdfs-manifest.js
+npm install                        # puppeteer-core only; Chromium must already exist
+python3 scripts/build-pdfs.py      # five module PDFs + the 606-page book
+node scripts/build-pdfs-manifest.js # refresh the Downloads page
+python3 scripts/verify-pdfs.py     # opens every PDF and checks it is complete
 ```
 
+Each module is rendered in chunks of five topics (`scripts/pdf-part.js`), then merged and stamped
+with continuous page numbers by PyMuPDF — a single 600-page render exhausts a small container.
 `CHROME_PATH` overrides the browser binary (default `/usr/local/bin/chromium`).
 
 ## Verifying the site
