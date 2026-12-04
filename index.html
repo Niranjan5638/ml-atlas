@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ML Atlas — Machine Learning notes, derivations, code and practice</title>
+<meta name="description" content="A complete, exam-ready Machine Learning course: conceptual notes, full mathematical derivations (including hard-margin, soft-margin, dual and kernel SVM), worked numerical problems, Python implementations, interactive visualisations, quizzes and formula sheets.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#3b4ce0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b4ce0'/%3E%3Ctext x='16' y='22' font-family='system-ui,sans-serif' font-size='14' font-weight='700' fill='white' text-anchor='middle'%3EML%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+  // Apply the saved theme before first paint to avoid a flash.
+  (function () {
+    try {
+      var t = localStorage.getItem("mlatlas:theme");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="app-header">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <a class="brand" href="#/home">
+    <span class="brand-mark" aria-hidden="true">ML</span>
+    <span>
+      <span class="brand-text">ML Atlas</span>
+      <span class="brand-sub">Notes · Derivations · Code</span>
+    </span>
+  </a>
+
+  <div class="header-search" role="search">
+    <span class="s-icon" aria-hidden="true">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </span>
+    <label class="sr-only" for="globalSearch">Search all notes</label>
+    <input id="globalSearch" type="search" placeholder="Search notes, formulas, algorithms…" autocomplete="off" spellcheck="false">
+    <kbd>/</kbd>
+  </div>
+
+  <div class="header-actions">
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode" title="Toggle theme">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2 12h2.2M19.8 12H22M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+    </button>
+    <a class="icon-btn" href="#/dashboard" aria-label="Progress dashboard" title="Progress">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
+    </a>
+  </div>
+</header>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<nav class="sidebar" id="sidebar" aria-label="Course navigation">
+  <div class="sidebar-scroll">
+    <div class="progress-card">
+      <div class="pc-top"><span>Course progress</span><span class="pc-pct" id="sidePct">0%</span></div>
+      <div class="bar"><span id="sideBar" style="width:0%"></span></div>
+    </div>
+    <p class="nav-label">Modules</p>
+    <div id="navModules"></div>
+    <div class="nav-util">
+      <a href="#/formulas" data-route="formulas">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20h6M8 4h9M8 4 5 20M13 12h7"/></svg>
+        Formula sheet
+      </a>
+      <a href="#/practice" data-route="practice">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11h6M9 15h4M6 3h12a1 1 0 0 1 1 1v16l-4-3-3 3-3-3-4 3V4a1 1 0 0 1 1-1z"/></svg>
+        Problem bank
+      </a>
+      <a href="#/quiz" data-route="quiz">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 9a3 3 0 1 1 4 2.8c-.8.4-1 1-1 1.7M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
+        Quizzes
+      </a>
+      <a href="#/downloads" data-route="downloads">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>
+        PDF notes
+      </a>
+      <a href="#/bookmarks" data-route="bookmarks">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>
+        Bookmarks
+      </a>
+      <a href="#/notes" data-route="notes">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h3"/></svg>
+        My notes
+      </a>
+      <a href="#/dashboard" data-route="dashboard">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>
+        Dashboard
+      </a>
+    </div>
+  </div>
+</nav>
+
+<main class="main" id="main">
+  <div class="main-inner" id="view" tabindex="-1"></div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/vendor/katex/katex.min.js"></script>
+<script src="assets/vendor/katex/auto-render.min.js"></script>
+<script src="content/m1.js"></script>
+<script src="content/m2a.js"></script>
+<script src="content/m2b.js"></script>
+<script src="content/m2c.js"></script>
+<script src="content/m2d.js"></script>
+<script src="content/m2e.js"></script>
+<script src="content/m3.js"></script>
+<script src="content/m45.js"></script>
+<script src="content/pdfs.js"></script>
+<script src="content/quiz-multi.js"></script>
+<script src="assets/js/normalize.js"></script>
+<script src="assets/js/viz.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

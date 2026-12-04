@@ -1,0 +1,230 @@
+{
+  "generated": "2026-12-04T09:00:55.598Z",
+  "topics": 39,
+  "words": 152889,
+  "problems": 129,
+  "quiz": 292,
+  "formulas": 199,
+  "mathExpr": 11311,
+  "byModule": {
+    "1": {
+      "n": 6,
+      "words": 9007
+    },
+    "2": {
+      "n": 18,
+      "words": 83159
+    },
+    "3": {
+      "n": 8,
+      "words": 33812
+    },
+    "4": {
+      "n": 4,
+      "words": 15232
+    },
+    "5": {
+      "n": 3,
+      "words": 11679
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "coverage": [
+    {
+      "module": 1,
+      "topic": "Introduction to Machine Learning",
+      "present": true
+    },
+    {
+      "module": 1,
+      "topic": "Types of Machine Learning",
+      "present": true
+    },
+    {
+      "module": 1,
+      "topic": "Bias-Variance Trade-Off",
+      "present": true
+    },
+    {
+      "module": 1,
+      "topic": "Overfitting",
+      "present": true
+    },
+    {
+      "module": 1,
+      "topic": "Underfitting",
+      "present": true
+    },
+    {
+      "module": 1,
+      "topic": "Regularization",
+      "present": true
+    },
+    {
+      "module": 2,
+      "topic": "Introduction to Supervised Learning",
+      "present": true
+    },
+    {
+      "module": 2,
+      "topic": "Types of Supervised Learning",
+      "present": true
+    },
+    {
+      "module": 2,
+      "topic": "Regression",
+      "present": true
+    },
+    {
+      "module": 2,
+      "topic": "Types of Regression",
+      "present": true
+    },
+    {
+      "module": 2,
+      "topic": "Regression Evaluation Metrics",
+      "present": true
+    },
+    {
+      "module": 2,
+      "topic": "Classification",
+      "present": true
+    },
+    {
+      "module": 2,
+      "topic": "Types of Classification",
+      "present": true
+    },
+    {
+      "module": 2,
+      "topic": "Naive Bayes",
+      "present": true
+    },
+    {
+      "module": 2,
+      "topic": "Decision Trees",
+      "present": true
+    },
+    {
+      "module": 2,
+      "topic": "Gini Index Classifier",
+      "present": true
+    },
+    {
+      "module": 2,
+      "topic": "K-Nearest Neighbours",
+      "present": true
+    },
+    {
+      "module": 2,
+      "topic": "Support Vector Machines",
+      "present": true
+    },
+    {
+      "module": 2,
+      "topic": "Soft-Margin SVM",
+      "present": true
+    },
+    {
+      "module": 2,
+      "topic": "Hard-Margin SVM",
+      "present": true
+    },
+    {
+      "module": 2,
+      "topic": "Dual Formulation",
+      "present": true
+    },
+    {
+      "module": 2,
+      "topic": "Kernel-Based SVM",
+      "present": true
+    },
+    {
+      "module": 2,
+      "topic": "Confusion Matrix",
+      "present": true
+    },
+    {
+      "module": 2,
+      "topic": "Classification Metrics",
+      "present": true
+    },
+    {
+      "module": 3,
+      "topic": "Introduction to Unsupervised Learning",
+      "present": true
+    },
+    {
+      "module": 3,
+      "topic": "Types of Unsupervised Learning",
+      "present": true
+    },
+    {
+      "module": 3,
+      "topic": "Clustering",
+      "present": true
+    },
+    {
+      "module": 3,
+      "topic": "K-Means Clustering",
+      "present": true
+    },
+    {
+      "module": 3,
+      "topic": "DBSCAN",
+      "present": true
+    },
+    {
+      "module": 3,
+      "topic": "OPTICS",
+      "present": true
+    },
+    {
+      "module": 3,
+      "topic": "Hierarchical Clustering",
+      "present": true
+    },
+    {
+      "module": 3,
+      "topic": "Dunn / Silhouette / Davies-Bouldin",
+      "present": true
+    },
+    {
+      "module": 4,
+      "topic": "Introduction to Association Rule Mining",
+      "present": true
+    },
+    {
+      "module": 4,
+      "topic": "Apriori Algorithm",
+      "present": true
+    },
+    {
+      "module": 4,
+      "topic": "ECLAT Algorithm",
+      "present": true
+    },
+    {
+      "module": 4,
+      "topic": "Association Rule Metrics",
+      "present": true
+    },
+    {
+      "module": 5,
+      "topic": "Introduction to Reinforcement Learning",
+      "present": true
+    },
+    {
+      "module": 5,
+      "topic": "Types of Reinforcement Learning",
+      "present": true
+    },
+    {
+      "module": 5,
+      "topic": "RL Evaluation Metrics",
+      "present": true
+    }
+  ]
+}

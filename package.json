@@ -1,0 +1,18 @@
+{
+  "name": "ml-atlas",
+  "version": "1.0.0",
+  "description": "A complete Machine Learning learning platform: notes, derivations, worked problems, interactive figures, quizzes and PDFs.",
+  "private": true,
+  "scripts": {
+    "serve": "python3 -m http.server 8000",
+    "validate": "node scripts/validate.js",
+    "test": "node scripts/test-site.js",
+    "pdf": "node scripts/pdf.js && node scripts/build-pdfs-manifest.js",
+    "check": "node scripts/validate.js && node scripts/test-site.js"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "katex": "^0.16.11",
+    "puppeteer-core": "^23.0.0"
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "generated": "2026-12-04T08:59:08.994Z",
+  "chrome": "Google Chrome for Testing",
+  "passed": 34,
+  "total": 34,
+  "results": [
+    {
+      "name": "content loads (37 topics)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sidebar lists 5 modules",
+      "ok": true,
+      "detail": "5 found"
+    },
+    {
+      "name": "sidebar links match topics",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "home renders module cards",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all 37 topic routes render a title",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all topics render KaTeX math",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "all topics have >=5 sections and >=3 problems",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no unrendered $$ left in any topic",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "17 visualisations draw and expose controls",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "global search finds all 8 probe terms",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "theme toggles",
+      "ok": true,
+      "detail": "light -> dark"
+    },
+    {
+      "name": "theme persists across reload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mark-complete writes progress",
+      "ok": true,
+      "detail": "sidebar 3%"
+    },
+    {
+      "name": "sidebar reflects completion",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "bookmark persists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "note saves",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "topic quiz renders",
+      "ok": true,
+      "detail": "7 questions"
+    },
+    {
+      "name": "answering reveals explanations",
+      "ok": true,
+      "detail": "7/7"
+    },
+    {
+      "name": "score is tracked",
+      "ok": true,
+      "detail": "0 / 7"
+    },
+    {
+      "name": "quiz score persisted",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "formula sheet lists formulas",
+      "ok": true,
+      "detail": "188 entries"
+    },
+    {
+      "name": "formula filter narrows the list",
+      "ok": true,
+      "detail": "6 after filter"
+    },
+    {
+      "name": "problem bank aggregates problems",
+      "ok": true,
+      "detail": "121 problems"
+    },
+    {
+      "name": "problem solutions can be revealed",
+      "ok": true,
+      "detail": "visible paragraphs: 9"
+    },
+    {
+      "name": "downloads page lists PDFs",
+      "ok": true,
+      "detail": "6 files"
+    },
+    {
+      "name": "dashboard shows stats and module bars",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "notes page lists the saved note",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "bookmarks page lists the bookmark",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal overflow at 390px",
+      "ok": true,
+      "detail": "0px"
+    },
+    {
+      "name": "sidebar is off-canvas on mobile",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "menu button visible on mobile",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile menu opens the sidebar",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "print media hides chrome",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no console errors during the whole run",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "consoleErrors": []
+}

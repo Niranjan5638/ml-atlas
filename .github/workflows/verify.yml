@@ -1,0 +1,22 @@
+name: verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm install
+      - name: Validate content (schema, syllabus coverage, KaTeX parse)
+        run: node scripts/validate.js
+      - name: Functional tests (headless Chrome)
+        run: node scripts/test-site.js
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
